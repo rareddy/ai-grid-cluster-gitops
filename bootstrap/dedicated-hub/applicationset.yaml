@@ -42,6 +42,7 @@ spec:
           - path: apps/argo-registration/application.yaml
           - path: apps/rhoai/application.yaml
           - path: apps/rhoai-prerequisites/application.yaml
+          - path: cluster-config/application.yaml
           - path: bootstrap/dedicated-hub/application.yaml
           # The delivery half of the hub's MaaS usage-log store: the Loki operator that
           # apps/ai-grid-o11y's LokiStack needs, and the ACM policy that hands each site
