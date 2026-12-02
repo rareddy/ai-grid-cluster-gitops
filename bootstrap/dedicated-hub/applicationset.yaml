@@ -19,8 +19,8 @@ spec:
   generators:
     # ACM and argo-registration must start before a cluster Secret exists.
     - git:
-        repoURL: https://github.com/ai-grid-cloud/ai-grid-cluster-gitops.git
-        revision: HEAD
+        repoURL: https://github.com/rareddy/ai-grid-cluster-gitops.git
+        revision: dec1
         files:
           - path: apps/acm/application.yaml
           - path: apps/acm-models/application.yaml
@@ -34,6 +34,7 @@ spec:
           # labelled site instead, is applied by hand: a hub that runs it itself
           # would carry an empty external-services Placement.
           - path: apps/maas-db/application.yaml
+          - path: cluster-config/application.yaml
           - path: apps/keycloak/application.yaml
           - path: apps/limitador-redis/application.yaml
           - path: apps/external-secrets/application.yaml
@@ -58,11 +59,11 @@ spec:
             spec:
               project: default
               sources:
-                - repoURL: https://github.com/ai-grid-cloud/ai-grid-cluster-gitops.git
-                  targetRevision: HEAD
+                - repoURL: https://github.com/rareddy/ai-grid-cluster-gitops.git
+                  targetRevision: dec1
                   ref: values
-                - repoURL: https://github.com/ai-grid-cloud/ai-grid-cluster-gitops.git
-                  targetRevision: HEAD
+                - repoURL: https://github.com/rareddy/ai-grid-cluster-gitops.git
+                  targetRevision: dec1
                   path: charts/ai-grid-o11y
                   helm:
                     valueFiles:
@@ -90,8 +91,8 @@ spec:
     - matrix:
         generators:
           - git:
-              repoURL: https://github.com/ai-grid-cloud/ai-grid-cluster-gitops.git
-              revision: HEAD
+              repoURL: https://github.com/rareddy/ai-grid-cluster-gitops.git
+              revision: dec1
               files:
                 - path: apps/odf/application.yaml
           - clusters:
@@ -134,7 +135,7 @@ spec:
     {{- $_ := set $spec.source.helm "parameters" $params }}
     {{- end }}
     {{- if eq .metadata.name "acm-models" }}
-    {{- $_ := set $spec.source "directory" (dict "include" "{facebook-opt-125m-03-applicationset.yaml,maas-03-applicationset.yaml,catalog-03-appprojects.yaml,catalog-04-applicationsets.yaml}") }}
+    {{- $_ := set $spec.source "directory" (dict "include" "{catalog-03-appprojects.yaml,catalog-04-applicationsets.yaml}") }}
     {{- end }}
     {{- if eq .metadata.name "limitador-redis" }}
     {{- $_ := set $spec.source "directory" (dict "exclude" "{04-limitador-redis-secret.yaml,20-limitador-storage.yaml}") }}
